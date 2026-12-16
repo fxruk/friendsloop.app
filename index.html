@@ -211,7 +211,7 @@
         <div class="w-20 h-20 mx-auto bg-gradient-to-br from-primary/10 to-primary/5 rounded-2xl flex items-center justify-center text-4xl border border-primary/20 shadow-lg relative">
           <span class="absolute -top-3 -right-3 w-8 h-8 bg-primary text-white rounded-full flex items-center justify-center text-sm font-bold shadow-lg">1</span>🎨
         </div>
-        <div><h3 class="text-xl font-bold text-slate-900 mb-2">Name & Avatar wählen</h3><p class="text-slate-600 leading-relaxed">Gib deinen Namen ein und wähle aus vielen Emojis deinen persönlichen Avatar. Fertig in Sekunden.</p></div>
+        <div><h3 class="text-xl font-bold text-slate-900 mb-2">Name & Avatar wählen</h3><p class="text-slate-600 leading-relaxed">Gib deinen Namen ein und gestalte deinen persönlichen Avatar. Fertig in Sekunden.</p></div>
       </div>
       <div class="text-center space-y-6">
         <div class="w-20 h-20 mx-auto bg-gradient-to-br from-secondary/10 to-secondary/5 rounded-2xl flex items-center justify-center text-4xl border border-secondary/20 shadow-lg relative">
@@ -234,14 +234,26 @@
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
     <div class="text-center mb-12">
       <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 mb-4">Entdeckt eure nächsten Lieblingsspiele</h2>
-      <p class="text-lg text-slate-600 max-w-2xl mx-auto">Bluffen, zeichnen, schätzen – was spielt ihr als Nächstes?</p>
+      <p class="text-lg text-slate-600 max-w-2xl mx-auto">15 Partyspiele zum Bluffen, Zeichnen, Raten und Schätzen – was spielt ihr als Nächstes?</p>
     </div>
     <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <article class="game-card bg-white rounded-3xl p-6 border border-slate-200 shadow-sm relative overflow-hidden group">
+        <div class="w-14 h-14 bg-purple-100 rounded-2xl flex items-center justify-center text-3xl mb-5" aria-hidden="true">✏️</div>
+        <h3 class="text-2xl font-bold text-slate-900 mb-3">Zeichne &amp; Rate</h3>
+        <p class="text-slate-600 text-sm leading-relaxed mb-5">Einer zeichnet, die anderen raten. Wer erkennt das gesuchte Wort zuerst?</p>
+        <span class="inline-block px-3 py-1 bg-purple-50 text-purple-700 rounded-full text-xs font-semibold">Kreativität</span>
+      </article>
       <article class="game-card bg-white rounded-3xl p-6 border border-slate-200 shadow-sm relative overflow-hidden group">
         <div class="w-14 h-14 bg-red-100 rounded-2xl flex items-center justify-center text-3xl mb-5" aria-hidden="true">🕵️</div>
         <h3 class="text-2xl font-bold text-slate-900 mb-3">Imposter</h3>
         <p class="text-slate-600 text-sm leading-relaxed mb-5">Einer kennt das geheime Wort nicht. Wer blufft sich durch – und wer fliegt auf?</p>
         <span class="inline-block px-3 py-1 bg-red-50 text-red-700 rounded-full text-xs font-semibold">Bluffen</span>
+      </article>
+      <article class="game-card bg-white rounded-3xl p-6 border border-slate-200 shadow-sm relative overflow-hidden group">
+        <div class="w-14 h-14 bg-indigo-100 rounded-2xl flex items-center justify-center text-3xl mb-5" aria-hidden="true">🙋</div>
+        <h3 class="text-2xl font-bold text-slate-900 mb-3">Wer würde am ehesten?</h3>
+        <p class="text-slate-600 text-sm leading-relaxed mb-5">Wer von euch würde am ehesten …? Alle stimmen geheim ab – die Auflösung zeigt, wer wen gewählt hat.</p>
+        <span class="inline-block px-3 py-1 bg-indigo-50 text-indigo-700 rounded-full text-xs font-semibold">Abstimmen</span>
       </article>
       <article class="game-card bg-white rounded-3xl p-6 border border-slate-200 shadow-sm relative overflow-hidden group">
         <div class="w-14 h-14 bg-blue-100 rounded-2xl flex items-center justify-center text-3xl mb-5" aria-hidden="true">🃏</div>
@@ -250,16 +262,52 @@
         <span class="inline-block px-3 py-1 bg-blue-50 text-blue-700 rounded-full text-xs font-semibold">Täuschen &amp; raten</span>
       </article>
       <article class="game-card bg-white rounded-3xl p-6 border border-slate-200 shadow-sm relative overflow-hidden group">
-        <div class="w-14 h-14 bg-purple-100 rounded-2xl flex items-center justify-center text-3xl mb-5" aria-hidden="true">✏️</div>
-        <h3 class="text-2xl font-bold text-slate-900 mb-3">Zeichne &amp; Rate</h3>
-        <p class="text-slate-600 text-sm leading-relaxed mb-5">Einer zeichnet, die anderen raten. Wer erkennt das gesuchte Wort zuerst?</p>
-        <span class="inline-block px-3 py-1 bg-purple-50 text-purple-700 rounded-full text-xs font-semibold">Kreativität</span>
+        <div class="w-14 h-14 bg-yellow-100 rounded-2xl flex items-center justify-center text-3xl mb-5" aria-hidden="true">🔑</div>
+        <h3 class="text-2xl font-bold text-slate-900 mb-3">Geheimwort</h3>
+        <p class="text-slate-600 text-sm leading-relaxed mb-5">Zwei Teams, 25 Wörter. Euer Chef gibt einen Hinweis und eine Zahl – findet eure Wörter vor dem anderen Team.</p>
+        <span class="inline-block px-3 py-1 bg-yellow-50 text-yellow-700 rounded-full text-xs font-semibold">Teamspiel</span>
+      </article>
+      <article class="game-card bg-white rounded-3xl p-6 border border-slate-200 shadow-sm relative overflow-hidden group">
+        <div class="w-14 h-14 bg-pink-100 rounded-2xl flex items-center justify-center text-3xl mb-5" aria-hidden="true">🤔</div>
+        <h3 class="text-2xl font-bold text-slate-900 mb-3">Würdest du…?</h3>
+        <p class="text-slate-600 text-sm leading-relaxed mb-5">A oder B? Würdest du es für eine Million tun? Antwortet – und tippt, was ein Mitspieler gewählt hat.</p>
+        <span class="inline-block px-3 py-1 bg-pink-50 text-pink-700 rounded-full text-xs font-semibold">Entscheidungen</span>
+      </article>
+      <article class="game-card bg-white rounded-3xl p-6 border border-slate-200 shadow-sm relative overflow-hidden group">
+        <div class="w-14 h-14 bg-rose-100 rounded-2xl flex items-center justify-center text-3xl mb-5" aria-hidden="true">🔟</div>
+        <h3 class="text-2xl font-bold text-slate-900 mb-3">10/10, aber…</h3>
+        <p class="text-slate-600 text-sm leading-relaxed mb-5">Eine glatte 10 – aber mit einer Macke. Wie viele Punkte bleiben? Alle bewerten geheim.</p>
+        <span class="inline-block px-3 py-1 bg-rose-50 text-rose-700 rounded-full text-xs font-semibold">Bewerten</span>
+      </article>
+      <article class="game-card bg-white rounded-3xl p-6 border border-slate-200 shadow-sm relative overflow-hidden group">
+        <div class="w-14 h-14 bg-cyan-100 rounded-2xl flex items-center justify-center text-3xl mb-5" aria-hidden="true">🤝</div>
+        <h3 class="text-2xl font-bold text-slate-900 mb-3">Gleich gedacht</h3>
+        <p class="text-slate-600 text-sm leading-relaxed mb-5">Eine Aufgabe, ein Wort. Wer dasselbe schreibt wie die anderen, punktet.</p>
+        <span class="inline-block px-3 py-1 bg-cyan-50 text-cyan-700 rounded-full text-xs font-semibold">Gleiche Wellenlänge</span>
+      </article>
+      <article class="game-card bg-white rounded-3xl p-6 border border-slate-200 shadow-sm relative overflow-hidden group">
+        <div class="w-14 h-14 bg-sky-100 rounded-2xl flex items-center justify-center text-3xl mb-5" aria-hidden="true">🌡️</div>
+        <h3 class="text-2xl font-bold text-slate-900 mb-3">Skala</h3>
+        <p class="text-slate-600 text-sm leading-relaxed mb-5">Auf einer Skala, z. B. von „kalt“ bis „heiß“, liegt ein geheimer Punkt. Einer gibt einen Hinweis – wer trifft ihn am genauesten?</p>
+        <span class="inline-block px-3 py-1 bg-sky-50 text-sky-700 rounded-full text-xs font-semibold">Treffsicherheit</span>
       </article>
       <article class="game-card bg-white rounded-3xl p-6 border border-slate-200 shadow-sm relative overflow-hidden group">
         <div class="w-14 h-14 bg-amber-100 rounded-2xl flex items-center justify-center text-3xl mb-5" aria-hidden="true">🔢</div>
         <h3 class="text-2xl font-bold text-slate-900 mb-3">Schätzfragen</h3>
         <p class="text-slate-600 text-sm leading-relaxed mb-5">Überraschende Fragen, wilde Vermutungen: Wer kommt der richtigen Zahl am nächsten?</p>
         <span class="inline-block px-3 py-1 bg-amber-50 text-amber-700 rounded-full text-xs font-semibold">Wilde Vermutungen</span>
+      </article>
+      <article class="game-card bg-white rounded-3xl p-6 border border-slate-200 shadow-sm relative overflow-hidden group">
+        <div class="w-14 h-14 bg-lime-100 rounded-2xl flex items-center justify-center text-3xl mb-5" aria-hidden="true">🔤</div>
+        <h3 class="text-2xl font-bold text-slate-900 mb-3">Nenn eins!</h3>
+        <p class="text-slate-600 text-sm leading-relaxed mb-5">Eine Kategorie, reihum durchs Alphabet: ein Tier mit A, eins mit B … Wem nichts einfällt, fliegt raus.</p>
+        <span class="inline-block px-3 py-1 bg-lime-50 text-lime-700 rounded-full text-xs font-semibold">Schnell denken</span>
+      </article>
+      <article class="game-card bg-white rounded-3xl p-6 border border-slate-200 shadow-sm relative overflow-hidden group">
+        <div class="w-14 h-14 bg-teal-100 rounded-2xl flex items-center justify-center text-3xl mb-5" aria-hidden="true">🎭</div>
+        <h3 class="text-2xl font-bold text-slate-900 mb-3">Wer bin ich?</h3>
+        <p class="text-slate-600 text-sm leading-relaxed mb-5">Stellt die richtigen Fragen und findet heraus, welche berühmte Person ihr seid.</p>
+        <span class="inline-block px-3 py-1 bg-teal-50 text-teal-700 rounded-full text-xs font-semibold">Clever fragen</span>
       </article>
       <article class="game-card bg-white rounded-3xl p-6 border border-slate-200 shadow-sm relative overflow-hidden group">
         <div class="w-14 h-14 bg-green-100 rounded-2xl flex items-center justify-center text-3xl mb-5" aria-hidden="true">🧩</div>
@@ -274,24 +322,13 @@
         <span class="inline-block px-3 py-1 bg-orange-50 text-orange-700 rounded-full text-xs font-semibold">Timing</span>
       </article>
       <article class="game-card bg-white rounded-3xl p-6 border border-slate-200 shadow-sm relative overflow-hidden group">
-        <div class="w-14 h-14 bg-pink-100 rounded-2xl flex items-center justify-center text-3xl mb-5" aria-hidden="true">🤔</div>
-        <h3 class="text-2xl font-bold text-slate-900 mb-3">Würdest du lieber …</h3>
-        <p class="text-slate-600 text-sm leading-relaxed mb-5">Zwei Möglichkeiten, keine leichte Entscheidung. Findet heraus, wie eure Freunde wählen.</p>
-        <span class="inline-block px-3 py-1 bg-pink-50 text-pink-700 rounded-full text-xs font-semibold">Entscheidungen</span>
-      </article>
-      <article class="game-card bg-white rounded-3xl p-6 border border-slate-200 shadow-sm relative overflow-hidden group">
-        <div class="w-14 h-14 bg-teal-100 rounded-2xl flex items-center justify-center text-3xl mb-5" aria-hidden="true">🎭</div>
-        <h3 class="text-2xl font-bold text-slate-900 mb-3">Wer bin ich?</h3>
-        <p class="text-slate-600 text-sm leading-relaxed mb-5">Stellt die richtigen Fragen und findet heraus, welche berühmte Person ihr seid.</p>
-        <span class="inline-block px-3 py-1 bg-teal-50 text-teal-700 rounded-full text-xs font-semibold">Clever fragen</span>
-      </article>
-      <article class="rounded-3xl p-6 bg-gradient-to-br from-purple-100 to-pink-50 border border-purple-200">
-        <div class="text-3xl mb-5" aria-hidden="true">🐦 ⚡</div>
-        <h3 class="text-2xl font-bold text-slate-900 mb-3">Noch mehr Auswahl</h3>
-        <p class="text-slate-600 text-sm leading-relaxed">Mit <strong>Happy Bird</strong> und <strong>Buzzer Knockout 2.0</strong> warten weitere Spiele für eure nächste Runde auf euch.</p>
-        <p class="text-sm text-primary font-semibold mt-5">Regelmäßig neue Spiele und Inhalte</p>
+        <div class="w-14 h-14 bg-fuchsia-100 rounded-2xl flex items-center justify-center text-3xl mb-5" aria-hidden="true">⏲️</div>
+        <h3 class="text-2xl font-bold text-slate-900 mb-3">Buzzer Knockout 2.0</h3>
+        <p class="text-slate-600 text-sm leading-relaxed mb-5">Einer stoppt die Zeit. Alle anderen schätzen, wie lange es gedauert hat.</p>
+        <span class="inline-block px-3 py-1 bg-fuchsia-50 text-fuchsia-700 rounded-full text-xs font-semibold">Zeitgefühl</span>
       </article>
     </div>
+    <p class="text-center text-sm text-primary font-semibold mt-8">Regelmäßig kommen neue Spiele und Inhalte dazu</p>
     <div class="mt-14 mb-6">
       <p class="text-primary font-bold text-sm uppercase tracking-widest mb-2">Lust auf ein taktisches Duell?</p>
       <h2 class="text-3xl font-bold text-slate-900 mb-3">Spielt um den Turniersieg</h2>
@@ -335,7 +372,7 @@
           </div>
           <div class="flex gap-4 group">
             <div class="w-12 h-12 rounded-xl bg-green-100 flex items-center justify-center flex-shrink-0 group-hover:bg-green-500 group-hover:text-white transition-colors text-green-600"><i data-lucide="gift" class="w-6 h-6"></i></div>
-            <div><h3 class="text-xl font-bold text-slate-900 mb-1">Kostenlos spielbar</h3><p class="text-slate-600">Optional könnt ihr per In-App-Kauf einen Werbefrei-Pass für 24 Stunden oder 30 Tage nutzen.</p></div>
+            <div><h3 class="text-xl font-bold text-slate-900 mb-1">Kostenlos spielbar</h3><p class="text-slate-600">Mit FriendsLoop+ als Wochen- oder Jahresabo gibt es alle Fragen und Wörter, eigene Fragen, den Spicy-Abend und keine Werbung für dich. Ein Abo reicht: Die Plus-Inhalte gelten für alle in deinem Raum.</p></div>
           </div>
         </div>
       </div>
