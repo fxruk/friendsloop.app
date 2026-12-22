@@ -9,15 +9,22 @@
   // (z. B. als Support-Adresse im App Store, damit App-Prüfer die Seite sehen).
   (function () {
     var ua = navigator.userAgent || '';
-    if (/[?&]web\b/.test(location.search)) return;
     if (/bot|crawl|spider|slurp|lighthouse|preview/i.test(ua)) return;
-    var ios = /iPhone|iPad|iPod/.test(ua) ||
-      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-    if (ios) {
-      location.replace('https://apps.apple.com/app/id6761231896');
-    } else if (/Android/i.test(ua)) {
-      location.replace('https://play.google.com/store/apps/details?id=com.farukturkaslan.friendsandplay');
+    if (!/[?&]web\b/.test(location.search)) {
+      var ios = /iPhone|iPad|iPod/.test(ua) ||
+        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      if (ios) { location.replace('https://apps.apple.com/app/id6761231896'); return; }
+      if (/Android/i.test(ua)) { location.replace('https://play.google.com/store/apps/details?id=com.farukturkaslan.friendsandplay'); return; }
     }
+    // Sprache (2026-12-22): Browser nicht Deutsch → passende Fassung, andere
+    // Sprachen → Englisch. Eine Wahl unten auf der Seite (data-sprache) gilt
+    // vor dem Browser.
+    var wahl = null;
+    try { wahl = localStorage.getItem('fl_sprache'); } catch (e) {}
+    var l = (wahl || navigator.language || 'de').slice(0, 2).toLowerCase();
+    if (l === 'de') return;
+    if (['en', 'es', 'fr', 'it', 'pt'].indexOf(l) < 0) l = 'en';
+    location.replace('/' + l + '/' + location.search + location.hash);
   })();
 </script>
 <title>FriendsLoop – Euer Spieleabend in einer App</title>
@@ -68,6 +75,13 @@
     *, *::before, *::after { animation:none !important; transition:none !important; scroll-behavior:auto !important; }
   }
 </style>
+<link rel="alternate" hreflang="de" href="https://www.friendsloop.app/">
+<link rel="alternate" hreflang="en" href="https://www.friendsloop.app/en/">
+<link rel="alternate" hreflang="es" href="https://www.friendsloop.app/es/">
+<link rel="alternate" hreflang="fr" href="https://www.friendsloop.app/fr/">
+<link rel="alternate" hreflang="it" href="https://www.friendsloop.app/it/">
+<link rel="alternate" hreflang="pt" href="https://www.friendsloop.app/pt/">
+<link rel="alternate" hreflang="x-default" href="https://www.friendsloop.app/">
 </head>
 <body class="font-sans text-slate-800 bg-slate-50 overflow-x-hidden">
 
@@ -463,12 +477,25 @@
 
     <div class="border-t border-slate-900 pt-8 text-sm text-center text-slate-600">
       © 2026 FriendsLoop. Alle Rechte vorbehalten. — Made with ❤️
+      <div class="mt-4 flex flex-wrap justify-center gap-x-4 gap-y-2">
+        <span class="text-slate-300 font-semibold">Deutsch</span>
+        <a href="/en/" hreflang="en" lang="en" data-sprache="en" class="text-slate-400 hover:text-white transition-colors">English</a>
+        <a href="/es/" hreflang="es" lang="es" data-sprache="es" class="text-slate-400 hover:text-white transition-colors">Español</a>
+        <a href="/fr/" hreflang="fr" lang="fr" data-sprache="fr" class="text-slate-400 hover:text-white transition-colors">Français</a>
+        <a href="/it/" hreflang="it" lang="it" data-sprache="it" class="text-slate-400 hover:text-white transition-colors">Italiano</a>
+        <a href="/pt/" hreflang="pt" lang="pt" data-sprache="pt" class="text-slate-400 hover:text-white transition-colors">Português</a>
+      </div>
     </div>
   </div>
 </footer>
 
 <script>
   if (window.lucide) lucide.createIcons();
+  document.querySelectorAll('[data-sprache]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      try { localStorage.setItem('fl_sprache', a.getAttribute('data-sprache')); } catch (e) {}
+    });
+  });
 
   // Navbar scroll glass effect
   const navbar = document.getElementById('navbar');

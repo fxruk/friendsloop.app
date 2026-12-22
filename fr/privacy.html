@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Politique de confidentialité – FriendsLoop</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0F0E1A;
+    --bg2: #14122A;
+    --primary-start: #FF6B6B;
+    --primary-end: #FF8E53;
+    --secondary-start: #4D96FF;
+    --secondary-end: #C77DFF;
+    --success: #56C596;
+    --yellow: #FFD93D;
+    --text: #FFFFFF;
+    --muted: #9B8EC4;
+    --card-bg: #1C1A30;
+    --card-border: rgba(155,142,196,0.15);
+    --radius: 18px;
+    --radius-sm: 12px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+    line-height: 1.7;
+  }
+
+  /* ── BACKGROUND ── */
+  body::after {
+    content: '';
+    position: fixed; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 10% 20%, rgba(255,107,107,0.07) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 50% at 90% 10%, rgba(199,125,255,0.07) 0%, transparent 55%),
+      radial-gradient(ellipse 70% 60% at 80% 80%, rgba(77,150,255,0.07) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 40% at 20% 85%, rgba(86,197,150,0.05) 0%, transparent 55%);
+    pointer-events: none; z-index: 0;
+    animation: mesh-shift 18s ease-in-out infinite alternate;
+  }
+  @keyframes mesh-shift {
+    0%   { opacity: 1; transform: scale(1); }
+    100% { opacity: 0.75; transform: scale(1.04); }
+  }
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image:
+      linear-gradient(rgba(155,142,196,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(155,142,196,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none; z-index: 0;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: linear-gradient(var(--primary-start), var(--primary-end)); border-radius: 3px; }
+
+  h1, h2, h3 { font-family: 'Fredoka', sans-serif; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 16px 24px;
+    background: rgba(15,14,26,0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(155,142,196,0.08);
+  }
+  .nav-inner { max-width: 900px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; }
+  .nav-logo { font-family: 'Fredoka', sans-serif; font-size: 1.5rem; font-weight: 700; letter-spacing: 0.02em; display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .nav-icon { width: 36px; height: 36px; border-radius: 9px; object-fit: cover; flex-shrink: 0; }
+  .logo-text { display: inline-flex; align-items: center; gap: 0; }
+  .logo-friends { background: linear-gradient(135deg, var(--primary-start), var(--primary-end)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; filter: drop-shadow(0 0 10px rgba(255,107,107,0.4)); }
+  .logo-loop { color: #ffffff; }
+  .nav-back {
+    display: inline-flex; align-items: center; gap: 7px;
+    color: var(--muted); font-weight: 700; font-size: 0.88rem;
+    text-decoration: none; transition: color 0.2s;
+  }
+  .nav-back:hover { color: #fff; }
+  .nav-back svg { width: 16px; height: 16px; }
+
+  /* ── PAGE HEADER ── */
+  .page-header {
+    position: relative; z-index: 1;
+    padding: 130px 24px 60px;
+    text-align: center;
+  }
+  .page-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(77,150,255,0.12); border: 1px solid rgba(77,150,255,0.25);
+    color: #4D96FF; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em;
+    text-transform: uppercase; padding: 6px 16px; border-radius: 100px; margin-bottom: 20px;
+  }
+  .page-header h1 { font-size: clamp(2rem, 5vw, 3rem); margin-bottom: 12px; }
+  .page-header p { color: var(--muted); font-size: 0.95rem; }
+
+  /* ── CONTENT ── */
+  .content {
+    position: relative; z-index: 1;
+    max-width: 900px; margin: 0 auto;
+    padding: 0 24px 80px;
+  }
+
+  /* ── SECTION CARD ── */
+  .section-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius);
+    padding: 32px 36px;
+    margin-bottom: 20px;
+    transition: border-color 0.3s;
+  }
+  .section-card:hover { border-color: rgba(155,142,196,0.28); }
+
+  .section-card-header {
+    display: flex; align-items: center; gap: 14px;
+    margin-bottom: 22px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--card-border);
+  }
+  .section-icon {
+    width: 44px; height: 44px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem; flex-shrink: 0;
+  }
+  .section-card h2 { font-size: 1.25rem; font-weight: 600; }
+
+  /* icon accent colors */
+  .ic-red    { background: linear-gradient(135deg, rgba(255,107,107,0.18), rgba(255,142,83,0.1)); }
+  .ic-purple { background: linear-gradient(135deg, rgba(199,125,255,0.18), rgba(77,150,255,0.1)); }
+  .ic-blue   { background: linear-gradient(135deg, rgba(77,150,255,0.18), rgba(77,150,255,0.08)); }
+  .ic-green  { background: linear-gradient(135deg, rgba(86,197,150,0.18), rgba(86,197,150,0.08)); }
+  .ic-yellow { background: linear-gradient(135deg, rgba(255,217,61,0.18), rgba(255,217,61,0.08)); }
+  .ic-orange { background: linear-gradient(135deg, rgba(255,142,83,0.18), rgba(255,107,107,0.08)); }
+
+  /* ── DATA ITEM ── */
+  .data-item {
+    display: flex; gap: 16px; align-items: flex-start;
+    padding: 16px 0;
+    border-bottom: 1px solid rgba(155,142,196,0.08);
+  }
+  .data-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .data-item:first-child { padding-top: 0; }
+
+  .data-num {
+    width: 28px; height: 28px; border-radius: 8px; flex-shrink: 0;
+    background: linear-gradient(135deg, var(--primary-start), var(--primary-end));
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Fredoka', sans-serif; font-size: 0.85rem; font-weight: 700;
+    margin-top: 1px;
+  }
+
+  .data-body strong { display: block; font-weight: 700; font-size: 0.98rem; margin-bottom: 4px; color: #fff; }
+  .data-body p { font-size: 0.88rem; color: var(--muted); line-height: 1.6; }
+
+  /* ── TAG ROW ── */
+  .tag-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .tag {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+    font-size: 0.78rem; font-weight: 700; color: var(--muted);
+    padding: 5px 12px; border-radius: 100px;
+  }
+  .tag .dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+
+  /* ── CHECK LIST ── */
+  .check-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .check-list li {
+    display: flex; align-items: flex-start; gap: 12px;
+    font-size: 0.9rem; color: var(--muted); line-height: 1.55;
+  }
+  .check-list li .check-icon {
+    width: 20px; height: 20px; border-radius: 6px; flex-shrink: 0; margin-top: 1px;
+    display: flex; align-items: center; justify-content: center; font-size: 0.7rem;
+  }
+  .check-icon.yes { background: rgba(86,197,150,0.18); color: var(--success); }
+  .check-icon.no  { background: rgba(255,107,107,0.12); color: #FF6B6B; }
+
+  /* ── HIGHLIGHT BOX ── */
+  .highlight-box {
+    background: linear-gradient(135deg, rgba(86,197,150,0.08), rgba(77,150,255,0.05));
+    border: 1px solid rgba(86,197,150,0.2);
+    border-radius: var(--radius-sm);
+    padding: 18px 22px;
+    margin-top: 16px;
+    font-size: 0.88rem; color: var(--muted); line-height: 1.65;
+  }
+  .highlight-box strong { color: var(--success); }
+
+  .warning-box {
+    background: linear-gradient(135deg, rgba(255,217,61,0.07), rgba(255,142,83,0.05));
+    border: 1px solid rgba(255,217,61,0.2);
+    border-radius: var(--radius-sm);
+    padding: 18px 22px;
+    margin-top: 16px;
+    font-size: 0.88rem; color: var(--muted); line-height: 1.65;
+  }
+  .warning-box strong { color: var(--yellow); }
+
+  /* ── PROVIDER GRID ── */
+  .provider-list { display: flex; flex-direction: column; gap: 0; }
+  .provider-item {
+    display: flex; align-items: flex-start; gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(155,142,196,0.08);
+  }
+  .provider-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .provider-item:first-child { padding-top: 0; }
+  .provider-emoji { font-size: 1.4rem; flex-shrink: 0; margin-top: 2px; }
+  .provider-body strong { display: block; font-weight: 700; font-size: 0.95rem; margin-bottom: 3px; color: #fff; }
+  .provider-body p { font-size: 0.85rem; color: var(--muted); line-height: 1.55; }
+
+  /* ── FOOTER ── */
+  footer {
+    position: relative; z-index: 1;
+    background: var(--bg2);
+    border-top: 1px solid var(--card-border);
+    padding: 40px 24px 28px;
+    text-align: center;
+  }
+  .footer-logo { font-family: 'Fredoka', sans-serif; font-size: 1.8rem; font-weight: 700; margin-bottom: 8px; }
+  .footer-logo .logo-friends { background: linear-gradient(135deg, var(--primary-start), var(--primary-end)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; filter: drop-shadow(0 0 12px rgba(255,107,107,0.45)); }
+  .footer-logo .logo-loop { color: #ffffff; }
+  .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; margin: 16px 0; }
+  .footer-links a { color: var(--muted); text-decoration: none; font-size: 0.85rem; font-weight: 600; transition: color 0.2s; }
+  .footer-links a:hover { color: #fff; }
+  .footer-copy { color: rgba(155,142,196,0.45); font-size: 0.78rem; margin-top: 16px; }
+  .footer-heart { color: var(--primary-start); animation: beat 1.2s ease-in-out infinite; display: inline-block; }
+  @keyframes beat { 0%,100% { transform: scale(1); } 50% { transform: scale(1.25); } }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .section-card { padding: 24px 20px; }
+    .page-header { padding-top: 110px; }
+  }
+
+  /* ── FADE IN ── */
+  .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.55s ease, transform 0.55s ease; }
+  .fade-in.visible { opacity: 1; transform: none; }
+  .fade-in.d1 { transition-delay: 0.05s; }
+  .fade-in.d2 { transition-delay: 0.1s; }
+  .fade-in.d3 { transition-delay: 0.15s; }
+</style>
+<link rel="alternate" hreflang="de" href="https://www.friendsloop.app/Datenschutz.html">
+<link rel="alternate" hreflang="en" href="https://www.friendsloop.app/en/privacy.html">
+<link rel="alternate" hreflang="es" href="https://www.friendsloop.app/es/privacy.html">
+<link rel="alternate" hreflang="fr" href="https://www.friendsloop.app/fr/privacy.html">
+<link rel="alternate" hreflang="it" href="https://www.friendsloop.app/it/privacy.html">
+<link rel="alternate" hreflang="pt" href="https://www.friendsloop.app/pt/privacy.html">
+<link rel="alternate" hreflang="x-default" href="https://www.friendsloop.app/Datenschutz.html">
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="/fr/" class="nav-logo">
+      <img src="/icon.png" alt="FriendsLoop Icon" class="nav-icon">
+      <span class="logo-text"><span class="logo-friends">Friends</span><span class="logo-loop">Loop</span></span>
+    </a>
+    <a href="/fr/" class="nav-back">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+      Retour
+    </a>
+  </div>
+</nav>
+
+<!-- HEADER -->
+<div class="page-header">
+  <div class="page-badge">🔒 Confidentialité</div>
+  <h1>Politique de confidentialité</h1>
+  <p>Dernière mise à jour : décembre 2026 · FriendsLoop App &amp; Web</p>
+  <p style="margin-top:10px;font-size:0.85rem">Ceci est une traduction de la politique de confidentialité allemande. En cas de divergence, la <a href="/Datenschutz.html?de" style="color:#4D96FF;text-decoration:none;font-weight:700">version allemande</a> prévaut.</p>
+</div>
+
+<!-- CONTENT -->
+<div class="content">
+
+  <!-- 1. Verantwortlicher -->
+  <div class="section-card fade-in">
+    <div class="section-card-header">
+      <div class="section-icon ic-blue">✉️</div>
+      <h2>1. Nom et coordonnées du responsable du traitement</h2>
+    </div>
+    <p style="color: var(--muted); font-size: 0.92rem; line-height: 1.8;">
+      Le responsable du traitement au sens du Règlement général sur la protection des données (RGPD) et des autres dispositions relatives à la protection des données est :<br><br>
+      <strong style="color:#fff">Faruk Türkaslan</strong><br>
+      c/o Postflex #8786<br>
+      Emsdettener Str. 10<br>
+      48268 Greven, Allemagne<br>
+      E-mail : <a href="mailto:development.faruk@gmail.com" style="color: #4D96FF; text-decoration: none; font-weight: 700;">development.faruk@gmail.com</a>
+    </p>
+  </div>
+
+  <!-- 2. Erhobene Daten & Rechtsgrundlagen -->
+  <div class="section-card fade-in d1">
+    <div class="section-card-header">
+      <div class="section-icon ic-red">📋</div>
+      <h2>2. Collecte et traitement des données et bases juridiques</h2>
+    </div>
+
+    <div class="data-item">
+      <div class="data-num">1</div>
+      <div class="data-body">
+        <strong>Profil utilisateur (nom de joueur et avatar)</strong>
+        <p>Pour vous identifier dans les salles de jeu, vous choisissez un nom de joueur librement ainsi qu’un avatar. Les deux sont enregistrés sur votre appareil (SharedPreferences / LocalStorage). Le traitement est effectué pour l’exécution de la relation d’utilisation conformément à l’art. 6, par. 1, point b) du RGPD.</p>
+      </div>
+    </div>
+    <div class="data-item">
+      <div class="data-num">2</div>
+      <div class="data-body">
+        <strong>Profil de l’appareil et statistiques d’utilisation</strong>
+        <p>Afin d’analyser et d’améliorer l’utilisation de l’app, nous enregistrons sur nos serveurs, sous un identifiant d’appareil aléatoire : le nom de joueur, la langue de l’app et de l’appareil, la date du premier et du dernier lancement de l’app ainsi que les jours où vous avez joué. Pour les manches jouées, nous enregistrons le jeu, le mode, la durée, le nombre de joueurs, les noms des participants ainsi que le déroulement de la partie (questions et mots joués et ce qui a été choisi ou saisi pendant les manches). La base juridique est notre intérêt légitime à améliorer l’app (art. 6, par. 1, point f) du RGPD).</p>
+      </div>
+    </div>
+    <div class="data-item">
+      <div class="data-num">3</div>
+      <div class="data-body">
+        <strong>Données de jeu multijoueur et données de salle</strong>
+        <p>Pour fournir un jeu multijoueur, des codes de salle, noms de joueurs, avatars, états de jeu, résultats de votes et réponses sont traités temporairement sur les serveurs. La base juridique est l’art. 6, par. 1, point b) du RGPD (exécution d’un contrat).</p>
+      </div>
+    </div>
+    <div class="data-item">
+      <div class="data-num">4</div>
+      <div class="data-body">
+        <strong>Données de dessin (« Dessine &amp; Devine »)</strong>
+        <p>Dans le mode de jeu « Dessine &amp; Devine », des coordonnées vectorielles/de tracés sont traitées temporairement afin de transmettre les dessins en temps réel à tous les joueurs (art. 6, par. 1, point b) du RGPD).</p>
+      </div>
+    </div>
+    <div class="data-item">
+      <div class="data-num">5</div>
+      <div class="data-body">
+        <strong>Retours et signalements de bugs</strong>
+        <p>Si vous nous envoyez dans l’app un retour, une évaluation ou un signalement de bug, nous enregistrons votre texte avec votre nom de joueur, votre avatar, la version de l’app, la plateforme et la langue afin de traiter votre demande (art. 6, par. 1, point f) du RGPD).</p>
+      </div>
+    </div>
+    <div class="data-item">
+      <div class="data-num">6</div>
+      <div class="data-body">
+        <strong>Journaux du serveur et données techniques d’accès</strong>
+        <p>Lors de l’utilisation de nos services, des données techniques (adresse IP, date/heure de l’accès, type d’appareil, système d’exploitation, version de l’app) sont traitées automatiquement afin de garantir un fonctionnement sécurisé (art. 6, par. 1, point f) du RGPD).</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Speicherdauer -->
+  <div class="section-card fade-in d2">
+    <div class="section-card-header">
+      <div class="section-icon ic-green">🗄️</div>
+      <h2>3. Durée de conservation et suppression</h2>
+    </div>
+
+    <div class="tag-row" style="margin-top:0; margin-bottom: 18px;">
+      <span class="tag"><span class="dot" style="background:#56C596"></span> Stockage local sur l’appareil</span>
+      <span class="tag"><span class="dot" style="background:#4D96FF"></span> Traitement temporaire sur le serveur</span>
+      <span class="tag"><span class="dot" style="background:#FF6B6B"></span> Délais de suppression fixes</span>
+    </div>
+
+    <ul class="check-list">
+      <li>
+        <span class="check-icon yes">✓</span>
+        <span><strong style="color:#fff">Données locales :</strong> le nom de joueur et l’avatar restent sur votre appareil jusqu’à ce que vous supprimiez les données de l’application ou désinstalliez l’app.</span>
+      </li>
+      <li>
+        <span class="check-icon yes">✓</span>
+        <span><strong style="color:#fff">Données de jeu temporaires :</strong> toutes les données de salle et de jeu (votes, réponses, dessins) sont supprimées automatiquement et de manière irréversible à la fin de la partie, au plus tard après 48 heures.</span>
+      </li>
+      <li>
+        <span class="check-icon yes">✓</span>
+        <span><strong style="color:#fff">Manches jouées et déroulements de partie, retours, signalements de bugs et questions &amp; mots personnalisés :</strong> sont supprimés automatiquement après 90 jours.</span>
+      </li>
+      <li>
+        <span class="check-icon yes">✓</span>
+        <span><strong style="color:#fff">Profil de l’appareil :</strong> est supprimé automatiquement 24 mois après le dernier lancement de l’app. Si vous continuez à utiliser l’app, il est conservé.</span>
+      </li>
+      <li>
+        <span class="check-icon yes">✓</span>
+        <span><strong style="color:#fff">Sur demande :</strong> un simple e-mail à <a href="mailto:development.faruk@gmail.com" style="color: #4D96FF; text-decoration: none; font-weight: 700;">development.faruk@gmail.com</a> suffit, et nous supprimons vos données plus tôt.</span>
+      </li>
+    </ul>
+  </div>
+
+  <!-- 4. Drittanbieter -->
+  <div class="section-card fade-in d1">
+    <div class="section-card-header">
+      <div class="section-icon ic-blue">🔌</div>
+      <h2>4. Services tiers intégrés</h2>
+    </div>
+
+    <div class="provider-list">
+      <div class="provider-item">
+        <span class="provider-emoji">🔥</span>
+        <div class="provider-body">
+          <strong>Google Firebase (Realtime Database, Cloud Firestore, Cloud Functions, App Check, Analytics, Crashlytics, Cloud Messaging, Remote Config)</strong>
+          <p>Nous utilisons des services de Google Ireland Limited (Gordon House, Barrow Street, Dublin 4, Irlande) ou de Google LLC (États-Unis) pour la synchronisation en temps réel des jeux (serveurs dans l’UE), pour l’enregistrement des profils d’appareil, des manches jouées et des déroulements de partie, des retours et des questions &amp; mots personnalisés (Cloud Firestore, serveurs aux États-Unis), pour les rapports de plantage, les statistiques d’utilisation (Google Analytics for Firebase – uniquement avec votre consentement, voir section 5), les notifications push ainsi que pour sécuriser notre infrastructure. Le traitement est effectué pour l’exécution du contrat (art. 6, par. 1, point b) du RGPD) et sur la base de notre intérêt légitime à prévenir les abus (art. 6, par. 1, point f) du RGPD). Les éventuels transferts vers des pays tiers comme les États-Unis reposent sur les clauses contractuelles types de l’UE ou sur le cadre de protection des données UE-États-Unis (EU-U.S. Data Privacy Framework).</p>
+        </div>
+      </div>
+      <div class="provider-item">
+        <span class="provider-emoji">📢</span>
+        <div class="provider-body">
+          <strong>Google AdMob (réseau publicitaire)</strong>
+          <p>Pour financer l’app, nous utilisons Google AdMob. AdMob traite des identifiants tels que l’identifiant publicitaire (GAID / IDFA), les adresses IP et des données de l’appareil. Lorsqu’un consentement est requis (p. ex. pour la publicité personnalisée), le traitement repose sur l’art. 6, par. 1, point a) du RGPD. Vous pouvez retirer votre consentement à tout moment.</p>
+        </div>
+      </div>
+      <div class="provider-item">
+        <span class="provider-emoji">🛒</span>
+        <div class="provider-body">
+          <strong>Google Play Billing &amp; Apple StoreKit (achats intégrés)</strong>
+          <p>Les achats intégrés sont traités directement par les opérateurs des plateformes, Google Ireland Limited ou Apple Distribution International Ltd. (Hollyhill Industrial Estate, Cork, Irlande). Nous ne traitons aucune donnée de paiement (cartes bancaires, coordonnées bancaires). La base juridique est l’art. 6, par. 1, point b) du RGPD.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. Werbe-ID & Tracking -->
+  <div class="section-card fade-in d2">
+    <div class="section-card-header">
+      <div class="section-icon ic-yellow">📣</div>
+      <h2>5. Identifiant publicitaire, suivi et retrait du consentement</h2>
+    </div>
+
+    <p style="color: var(--muted); font-size: 0.88rem; margin-bottom: 14px; line-height: 1.6;">
+      Lors de l’utilisation de fonctions financées par la publicité, Google AdMob peut traiter des identifiants publicitaires propres à l’appareil. Vous avez le droit de désactiver la publicité personnalisée ou de réinitialiser l’identifiant publicitaire de votre appareil à tout moment :
+    </p>
+
+    <ul class="check-list">
+      <li>
+        <span class="check-icon yes">✓</span>
+        <span><strong style="color:#fff">Android:</strong> Paramètres → Google → Annonces → Réinitialiser ou supprimer l’identifiant publicitaire.</span>
+      </li>
+      <li>
+        <span class="check-icon yes">✓</span>
+        <span><strong style="color:#fff">iOS:</strong> Réglages → Confidentialité et sécurité → Suivi (App Tracking Transparency).</span>
+      </li>
+      <li>
+        <span class="check-icon yes">✓</span>
+        <span><strong style="color:#fff">Statistiques d’utilisation (Google Analytics for Firebase) :</strong> ne fonctionnent que si vous donnez votre accord dans la fenêtre de consentement au démarrage (art. 6, par. 1, point a) du RGPD). La publicité et les statistiques sont demandées dans la même fenêtre. Vous pouvez retirer votre consentement à tout moment dans l’app sous Paramètres → Mentions légales → « Gérer le consentement ».</span>
+      </li>
+    </ul>
+
+    <div class="warning-box">
+      <strong>Plus d’informations :</strong> Vous trouverez des informations détaillées sur le traitement des données par Google sur <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" style="color: var(--yellow); text-decoration: underline;">policies.google.com/privacy</a>.
+    </div>
+  </div>
+
+  <!-- 6. Jugendschutz -->
+  <div class="section-card fade-in d1">
+    <div class="section-card-header">
+      <div class="section-icon ic-purple">👶</div>
+      <h2>6. Enfants et protection des mineurs</h2>
+    </div>
+
+    <ul class="check-list">
+      <li>
+        <span class="check-icon yes">ℹ</span>
+        <span>Nos services s’adressent en principe aux personnes âgées d’au moins <strong style="color:#fff">16 ans</strong> (ou d’au moins 14 ans selon les limites d’âge régionales applicables aux services en ligne).</span>
+      </li>
+      <li>
+        <span class="check-icon no">✗</span>
+        <span>Nous ne collectons pas sciemment de données personnelles d’enfants n’ayant pas atteint l’âge légal sans le consentement des titulaires de l’autorité parentale. Si de telles données nous étaient transmises, elles seraient supprimées immédiatement.</span>
+      </li>
+    </ul>
+  </div>
+
+  <!-- 7. Rechte der betroffenen Personen -->
+  <div class="section-card fade-in d2">
+    <div class="section-card-header">
+      <div class="section-icon ic-green">⚖️</div>
+      <h2>7. Vos droits en tant que personne concernée</h2>
+    </div>
+
+    <p style="color: var(--muted); font-size: 0.88rem; line-height: 1.7; margin-bottom: 14px;">
+      En vertu du RGPD, vous disposez des droits suivants concernant vos données personnelles :
+    </p>
+
+    <ul class="check-list">
+      <li>
+        <span class="check-icon yes">✓</span>
+        <span><strong style="color:#fff">Droit d’accès (art. 15 du RGPD) :</strong> le droit d’obtenir des informations sur les données vous concernant que nous traitons.</span>
+      </li>
+      <li>
+        <span class="check-icon yes">✓</span>
+        <span><strong style="color:#fff">Rectification et effacement (art. 16 et 17 du RGPD) :</strong> le droit de faire rectifier des données inexactes ou de faire effacer vos données.</span>
+      </li>
+      <li>
+        <span class="check-icon yes">✓</span>
+        <span><strong style="color:#fff">Limitation du traitement (art. 18 du RGPD) :</strong> le droit de limiter le traitement de vos données.</span>
+      </li>
+      <li>
+        <span class="check-icon yes">✓</span>
+        <span><strong style="color:#fff">Portabilité des données (art. 20 du RGPD) :</strong> le droit de recevoir les données que vous avez fournies dans un format structuré.</span>
+      </li>
+      <li>
+        <span class="check-icon yes">✓</span>
+        <span><strong style="color:#fff">Droit d’opposition (art. 21 du RGPD) :</strong> le droit de vous opposer à tout moment au traitement pour des raisons tenant à votre situation particulière.</span>
+      </li>
+      <li>
+        <span class="check-icon yes">✓</span>
+        <span><strong style="color:#fff">Droit d’introduire une réclamation auprès d’une autorité de contrôle (art. 77 du RGPD) :</strong> vous avez le droit d’introduire une réclamation auprès d’une autorité de contrôle de la protection des données.</span>
+      </li>
+    </ul>
+
+    <div class="highlight-box">
+      <strong>Exercer vos droits :</strong> Pour exercer vos droits, un simple e-mail suffit, à l’adresse <a href="mailto:development.faruk@gmail.com" style="color: var(--success); text-decoration: underline;">development.faruk@gmail.com</a>.
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo"><span class="logo-friends">Friends</span><span class="logo-loop">Loop</span></div>
+  <div class="footer-links">
+    <a href="/fr/">Accueil</a>
+    <a href="/fr/privacy.html">Confidentialité</a>
+  </div>
+  <div class="footer-links">
+    <a href="/Datenschutz.html" hreflang="de" lang="de" data-sprache="de">Deutsch</a>
+    <a href="/en/privacy.html" hreflang="en" lang="en" data-sprache="en">English</a>
+    <a href="/es/privacy.html" hreflang="es" lang="es" data-sprache="es">Español</a>
+    <span style="color:#fff;font-size:0.85rem;font-weight:700">Français</span>
+    <a href="/it/privacy.html" hreflang="it" lang="it" data-sprache="it">Italiano</a>
+    <a href="/pt/privacy.html" hreflang="pt" lang="pt" data-sprache="pt">Português</a>
+  </div>
+  <p class="footer-copy">FriendsLoop — Made with <span class="footer-heart">❤️</span> · © 2026 FriendsLoop. Tous droits réservés.</p>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // Particles
+  const canvas = document.createElement('canvas');
+  canvas.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:0.45;';
+  document.body.prepend(canvas);
+  const ctx = canvas.getContext('2d');
+  const colors = ['#FF6B6B','#FF8E53','#4D96FF','#C77DFF','#56C596','#FFD93D'];
+  let W, H, particles;
+  function resize() { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
+  function init() {
+    resize();
+    particles = Array.from({length: 40}, () => ({
+      x: Math.random()*W, y: Math.random()*H, r: Math.random()*2+0.5,
+      dx: (Math.random()-0.5)*0.3, dy: (Math.random()-0.5)*0.3,
+      color: colors[Math.floor(Math.random()*colors.length)],
+      alpha: Math.random()*0.35+0.08
+    }));
+  }
+  function draw() {
+    ctx.clearRect(0,0,W,H);
+    particles.forEach(p => {
+      ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle = p.color; ctx.globalAlpha = p.alpha; ctx.fill();
+      p.x+=p.dx; p.y+=p.dy;
+      if(p.x<0||p.x>W) p.dx*=-1;
+      if(p.y<0||p.y>H) p.dy*=-1;
+    });
+    ctx.globalAlpha=1;
+    requestAnimationFrame(draw);
+  }
+  window.addEventListener('resize', resize);
+  init(); draw();
+</script>
+<script>
+  document.querySelectorAll('[data-sprache]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      try { localStorage.setItem('fl_sprache', a.getAttribute('data-sprache')); } catch (e) {}
+    });
+  });
+</script>
+</body>
+</html>

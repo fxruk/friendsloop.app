@@ -3,6 +3,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+  (function () {
+    var ua = navigator.userAgent || '';
+    if (/bot|crawl|spider|slurp|lighthouse|preview/i.test(ua)) return;
+    if (/[?&]de\b/.test(location.search)) return;
+    // Sprache (2026-12-22): Browser nicht Deutsch → passende Fassung, andere
+    // Sprachen → Englisch. Eine Wahl unten auf der Seite (data-sprache) gilt
+    // vor dem Browser.
+    var wahl = null;
+    try { wahl = localStorage.getItem('fl_sprache'); } catch (e) {}
+    var l = (wahl || navigator.language || 'de').slice(0, 2).toLowerCase();
+    if (l === 'de') return;
+    if (['en', 'es', 'fr', 'it', 'pt'].indexOf(l) < 0) l = 'en';
+    location.replace('/' + l + '/privacy.html' + location.search + location.hash);
+  })();
+</script>
 <title>Datenschutzerklärung – FriendsLoop</title>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -254,6 +270,13 @@
   .fade-in.d2 { transition-delay: 0.1s; }
   .fade-in.d3 { transition-delay: 0.15s; }
 </style>
+<link rel="alternate" hreflang="de" href="https://www.friendsloop.app/Datenschutz.html">
+<link rel="alternate" hreflang="en" href="https://www.friendsloop.app/en/privacy.html">
+<link rel="alternate" hreflang="es" href="https://www.friendsloop.app/es/privacy.html">
+<link rel="alternate" hreflang="fr" href="https://www.friendsloop.app/fr/privacy.html">
+<link rel="alternate" hreflang="it" href="https://www.friendsloop.app/it/privacy.html">
+<link rel="alternate" hreflang="pt" href="https://www.friendsloop.app/pt/privacy.html">
+<link rel="alternate" hreflang="x-default" href="https://www.friendsloop.app/Datenschutz.html">
 </head>
 <body>
 
@@ -517,7 +540,15 @@
   <div class="footer-logo"><span class="logo-friends">Friends</span><span class="logo-loop">Loop</span></div>
   <div class="footer-links">
     <a href="friendsloop.html">Startseite</a>
-    <a href="datenschutz.html">Datenschutz</a>
+    <a href="Datenschutz.html">Datenschutz</a>
+  </div>
+  <div class="footer-links">
+    <span style="color:#fff;font-size:0.85rem;font-weight:700">Deutsch</span>
+    <a href="/en/privacy.html" hreflang="en" lang="en" data-sprache="en">English</a>
+    <a href="/es/privacy.html" hreflang="es" lang="es" data-sprache="es">Español</a>
+    <a href="/fr/privacy.html" hreflang="fr" lang="fr" data-sprache="fr">Français</a>
+    <a href="/it/privacy.html" hreflang="it" lang="it" data-sprache="it">Italiano</a>
+    <a href="/pt/privacy.html" hreflang="pt" lang="pt" data-sprache="pt">Português</a>
   </div>
   <p class="footer-copy">FriendsLoop — Made with <span class="footer-heart">❤️</span> · © 2026 FriendsLoop. Alle Rechte vorbehalten.</p>
 </footer>
@@ -559,6 +590,13 @@
   }
   window.addEventListener('resize', resize);
   init(); draw();
+</script>
+<script>
+  document.querySelectorAll('[data-sprache]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      try { localStorage.setItem('fl_sprache', a.getAttribute('data-sprache')); } catch (e) {}
+    });
+  });
 </script>
 </body>
 </html>

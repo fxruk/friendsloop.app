@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="pt" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+  // Vom Handy/Tablet direkt in den passenden Store (2026-10-18). Desktop und
+  // Suchmaschinen sehen weiter die Webseite. Mit ?web bleibt man hier
+  // (z. B. als Support-Adresse im App Store, damit App-Prüfer die Seite sehen).
+  (function () {
+    var ua = navigator.userAgent || '';
+    if (/bot|crawl|spider|slurp|lighthouse|preview/i.test(ua)) return;
+    if (!/[?&]web\b/.test(location.search)) {
+      var ios = /iPhone|iPad|iPod/.test(ua) ||
+        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      if (ios) { location.replace('https://apps.apple.com/app/id6761231896'); return; }
+      if (/Android/i.test(ua)) { location.replace('https://play.google.com/store/apps/details?id=com.farukturkaslan.friendsandplay'); return; }
+    }
+
+  })();
+</script>
+<title>FriendsLoop – Sua noite de jogos em um só app</title>
+<meta name="description" content="Jogos de festa, duelos e torneios com amigos. Escolham seus jogos, compartilhem um código de sala e coroem o grande vencedor – sem conta, online ou, dependendo do jogo, localmente.">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: { sans: ['Inter','sans-serif'] },
+        colors: { primary:'#7C3AED', secondary:'#EC4899', accent:'#F59E0B' },
+        animation: { 'float':'float 6s ease-in-out infinite', 'pulse-slow':'pulse 4s cubic-bezier(0.4,0,0.6,1) infinite' },
+        keyframes: { float:{ '0%,100%':{transform:'translateY(0)'}, '50%':{transform:'translateY(-20px)'} } }
+      }
+    }
+  }
+</script>
+<style>
+  .gradient-text { background:linear-gradient(135deg,#7C3AED 0%,#EC4899 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+  .glass { background:rgba(255,255,255,0.85); backdrop-filter:blur(12px); border:1px solid rgba(255,255,255,0.3); }
+  .game-card { transition:all 0.3s ease; }
+  .game-card:hover { transform:translateY(-8px); box-shadow:0 20px 40px -15px rgba(124,58,237,0.3); }
+  .blob { position:absolute; filter:blur(80px); opacity:0.4; z-index:0; }
+
+  .nav-row { display:flex; align-items:center; justify-content:space-between; gap:8px; height:72px; }
+  .nav-brand { display:flex; align-items:center; gap:8px; flex-shrink:0; }
+  .nav-brand img { width:30px; height:30px; }
+  .nav-brand span { font-size:16px; }
+  .nav-downloads { display:flex; gap:6px; flex-shrink:0; }
+  .nav-store { display:flex; align-items:center; justify-content:center; gap:5px; min-height:44px; padding:8px; font-size:10px; white-space:nowrap; }
+  .nav-store-label { line-height:1.2; text-align:left; }
+  .nav-store svg { flex-shrink:0; width:13px; height:16px; }
+  .nav-store:focus-visible, a:focus-visible, button:focus-visible { outline:3px solid #a78bfa; outline-offset:4px; }
+  section[id] { scroll-margin-top:88px; }
+  @media (min-width:640px) {
+    .nav-break { display:none; }
+    .nav-row { height:80px; gap:24px; }
+    .nav-brand { gap:12px; }
+    .nav-brand img { width:40px; height:40px; }
+    .nav-brand span { font-size:24px; }
+    .nav-downloads { gap:12px; }
+    .nav-store { padding:10px 20px; gap:8px; font-size:14px; }
+  }
+  @media (prefers-reduced-motion:reduce) {
+    *, *::before, *::after { animation:none !important; transition:none !important; scroll-behavior:auto !important; }
+  }
+</style>
+<link rel="alternate" hreflang="de" href="https://www.friendsloop.app/">
+<link rel="alternate" hreflang="en" href="https://www.friendsloop.app/en/">
+<link rel="alternate" hreflang="es" href="https://www.friendsloop.app/es/">
+<link rel="alternate" hreflang="fr" href="https://www.friendsloop.app/fr/">
+<link rel="alternate" hreflang="it" href="https://www.friendsloop.app/it/">
+<link rel="alternate" hreflang="pt" href="https://www.friendsloop.app/pt/">
+<link rel="alternate" hreflang="x-default" href="https://www.friendsloop.app/">
+</head>
+<body class="font-sans text-slate-800 bg-slate-50 overflow-x-hidden">
+
+<!-- NAV -->
+<nav class="bg-white/90 backdrop-blur-md border-b border-slate-100 fixed w-full z-50 top-0 transition-all duration-300" id="navbar">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="nav-row">
+      <div class="nav-brand">
+        <img src="/icon.png" alt="FriendsLoop" class="w-10 h-10 rounded-xl object-cover shadow-md">
+        <span class="font-bold text-2xl tracking-tight text-slate-900">FriendsLoop</span>
+      </div>
+      <div class="nav-downloads">
+        <a href="https://play.google.com/store/apps/details?id=com.farukturkaslan.friendsandplay" aria-label="Baixar o FriendsLoop no Google Play" class="nav-store bg-slate-900 text-white rounded-full font-semibold text-sm hover:bg-slate-800 transition-all hover:scale-105 shadow-lg">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="13" height="13"><path d="M3.18 23.76c.33.19.7.24 1.07.14L15.34 12 4.25.1C3.88 0 3.51.05 3.18.24 2.5.64 2.5 1.55 2.5 1.55v20.9s0 .91.68 1.31zM16.5 13.17l2.8-2.8-12-6.9-2.58 2.58L16.5 13.17zM19.3 11l2.32 1.33c.66.38.66 1.33 0 1.71L19.3 15.37l-3.08-2.2L19.3 11zM4.72 20.53l11.77-6.74-2.74-1.97L4.72 20.53z"/></svg>
+          <span class="nav-store-label">Play<br class="nav-break"> Store</span>
+        </a>
+        <a href="https://apps.apple.com/app/id6761231896" aria-label="Baixar o FriendsLoop na App Store" class="nav-store bg-white text-slate-900 border border-slate-200 rounded-full font-semibold text-sm hover:bg-slate-50 transition-all hover:scale-105 shadow-md">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="13" height="13"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+          <span class="nav-store-label">App<br class="nav-break"> Store</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="relative min-h-screen flex items-center justify-center pt-28 pb-24 sm:pt-32 overflow-hidden">
+  <div class="blob w-96 h-96 bg-purple-500 rounded-full top-0 left-0 -translate-x-1/2 -translate-y-1/2"></div>
+  <div class="blob w-96 h-96 bg-pink-500 rounded-full bottom-0 right-0 translate-x-1/2 translate-y-1/2"></div>
+  <div class="blob w-64 h-64 bg-amber-400 rounded-full top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-20"></div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <div class="grid lg:grid-cols-2 gap-12 items-center">
+      <div class="text-center lg:text-left space-y-8">
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/80 border border-purple-200 shadow-sm animate-pulse-slow">
+          <span class="flex h-2 w-2 rounded-full bg-green-500"></span>
+          <span class="text-sm font-semibold text-primary">Grátis e sem conta</span>
+        </div>
+        <h1 class="text-5xl sm:text-6xl lg:text-7xl font-extrabold leading-tight tracking-tight">
+          Sua <span class="gradient-text">noite de jogos.</span><br>Em um só app.
+        </h1>
+        <p class="text-xl text-slate-600 max-w-lg mx-auto lg:mx-0 leading-relaxed">
+          Quem blefa melhor? Quem reconhece o desenho primeiro? Jogos de festa, duelos divertidos e torneios – com seus amigos, cada um no próprio celular.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-3 justify-center lg:justify-start flex-wrap">
+          <div class="flex items-center gap-3 text-slate-700 font-medium bg-white/60 backdrop-blur-sm px-4 py-2 rounded-lg border border-slate-200">
+            <i data-lucide="check-circle" class="w-5 h-5 text-primary"></i><span>Sem conta</span>
+          </div>
+          <div class="flex items-center gap-3 text-slate-700 font-medium bg-white/60 backdrop-blur-sm px-4 py-2 rounded-lg border border-slate-200">
+            <i data-lucide="share-2" class="w-5 h-5 text-secondary"></i><span>Um código para a noite toda</span>
+          </div>
+          <div class="flex items-center gap-3 text-slate-700 font-medium bg-white/60 backdrop-blur-sm px-4 py-2 rounded-lg border border-slate-200">
+            <i data-lucide="zap" class="w-5 h-5 text-accent"></i><span>A partir de 2, conforme o jogo</span>
+          </div>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-4 pt-2 justify-center lg:justify-start">
+          <a href="https://play.google.com/store/apps/details?id=com.farukturkaslan.friendsandplay" aria-label="Baixar o FriendsLoop no Google Play" class="flex items-center justify-center gap-3 px-8 py-4 bg-slate-900 text-white rounded-2xl font-bold text-lg hover:bg-slate-800 transition-all hover:scale-105 active:scale-95 shadow-xl shadow-slate-900/20 group">
+            <svg viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5"><path d="M3.18 23.76c.33.19.7.24 1.07.14L15.34 12 4.25.1C3.88 0 3.51.05 3.18.24 2.5.64 2.5 1.55 2.5 1.55v20.9s0 .91.68 1.31zM16.5 13.17l2.8-2.8-12-6.9-2.58 2.58L16.5 13.17zM19.3 11l2.32 1.33c.66.38.66 1.33 0 1.71L19.3 15.37l-3.08-2.2L19.3 11zM4.72 20.53l11.77-6.74-2.74-1.97L4.72 20.53z"/></svg>
+            <div class="text-left"><div class="text-xs font-normal opacity-70">Disponível no</div><div>Play Store</div></div>
+          </a>
+          <a href="https://apps.apple.com/app/id6761231896" aria-label="Baixar o FriendsLoop na App Store" class="flex items-center justify-center gap-3 px-8 py-4 bg-white text-slate-900 rounded-2xl font-bold text-lg hover:bg-slate-50 transition-all hover:scale-105 active:scale-95 shadow-xl border border-slate-200 group">
+            <svg viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+            <div class="text-left"><div class="text-xs font-normal opacity-50">Baixar na</div><div>App Store</div></div>
+          </a>
+        </div>
+      </div>
+
+      <div class="relative">
+        <div class="relative z-10 animate-float">
+          <div class="bg-white rounded-3xl shadow-2xl p-4 max-w-sm mx-auto border border-slate-100 rotate-3 hover:rotate-0 transition-transform duration-500">
+            <div class="bg-gradient-to-br from-slate-100 to-slate-200 rounded-2xl p-6 aspect-[9/16] flex flex-col justify-between relative overflow-hidden">
+              <div class="absolute inset-0 bg-gradient-to-b from-primary/5 to-secondary/5"></div>
+              <div class="relative z-10 space-y-4">
+                <div class="flex justify-between items-center">
+                  <img src="/icon.png" alt="" class="w-8 h-8 rounded-lg object-cover">
+                  <div class="text-xs font-bold text-slate-400">FriendsLoop</div>
+                </div>
+                <div class="space-y-2">
+                  <div class="text-2xl font-extrabold text-slate-900">Sua turma. Seus jogos.</div>
+                  <p class="text-sm text-slate-600">Um código de sala. É só começar.</p>
+                </div>
+                <div class="grid grid-cols-4 gap-2 pt-4">
+                  <img src="/img/spiele/imposter.webp" alt="" width="64" height="64" class="w-full aspect-square object-contain">
+                  <img src="/img/spiele/luegenquiz.webp" alt="" width="64" height="64" class="w-full aspect-square object-contain">
+                  <img src="/img/spiele/zeichne.webp" alt="" width="64" height="64" class="w-full aspect-square object-contain">
+                  <img src="/img/spiele/werbinich.webp" alt="" width="64" height="64" class="w-full aspect-square object-contain">
+                </div>
+              </div>
+              <div class="relative z-10">
+                <div class="bg-white rounded-xl p-3 shadow-lg mb-2 flex items-center gap-3">
+                  <div class="w-8 h-8 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center text-sm">😎</div>
+                  <div class="flex-1"><div class="text-sm font-bold">Convide amigos</div><div class="text-xs text-slate-500">Juntos ou à distância</div></div>
+                </div>
+                <div class="bg-white rounded-xl p-3 shadow-lg flex items-center gap-3">
+                  <div class="w-8 h-8 rounded-full bg-gradient-to-br from-secondary to-accent flex items-center justify-center text-sm">🦊</div>
+                  <div class="flex-1"><div class="text-sm font-bold">Joguem juntos</div><div class="text-xs text-slate-500">Sem conta, direto no jogo</div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="absolute -top-10 -right-10 w-20 h-20 bg-yellow-400 rounded-full opacity-20 blur-xl animate-pulse"></div>
+        <div class="absolute -bottom-10 -left-10 w-32 h-32 bg-primary rounded-full opacity-20 blur-xl animate-pulse delay-1000"></div>
+      </div>
+    </div>
+  </div>
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
+    <i data-lucide="chevron-down" class="w-8 h-8 text-slate-400"></i>
+  </div>
+</section>
+
+<!-- GAME NIGHT -->
+<section id="spieleabend" class="py-16 sm:py-24 bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="rounded-3xl bg-slate-900 p-6 sm:p-10 lg:p-14 text-white grid lg:grid-cols-2 gap-10 items-center shadow-xl">
+      <div>
+        <p class="text-purple-300 text-sm font-bold uppercase tracking-widest mb-4">O modo Noite de Jogos</p>
+        <h2 class="text-3xl sm:text-4xl font-extrabold leading-tight mb-5">Uma noite.<br>Vários jogos.<br><span class="text-pink-300">Um grande vencedor.</span></h2>
+        <p class="text-slate-300 leading-relaxed">Montem a sua própria seleção entre os jogos disponíveis e joguem um atrás do outro. Vocês ficam na mesma sala, somam pontos em vários jogos e coroam o grande vencedor no final.</p>
+        <p class="mt-6 font-semibold text-white">Um só código de sala para a noite inteira.</p>
+        <a href="#games" class="inline-flex items-center gap-2 mt-6 text-purple-200 font-semibold hover:text-white">Descobrir os jogos <span aria-hidden="true">↓</span></a>
+      </div>
+      <ol class="space-y-4">
+        <li class="flex gap-4 rounded-2xl bg-white/5 border border-white/10 p-5"><span class="text-3xl" aria-hidden="true">🎮</span><div><h3 class="font-bold text-lg mb-1">Escolham seus jogos</h3><p class="text-sm text-slate-300 leading-relaxed">Vocês decidem quais jogos disponíveis fazem parte da noite.</p></div></li>
+        <li class="flex gap-4 rounded-2xl bg-white/5 border border-white/10 p-5"><span class="text-3xl" aria-hidden="true">✨</span><div><h3 class="font-bold text-lg mb-1">Pontos rodada a rodada</h3><p class="text-sm text-slate-300 leading-relaxed">Joguem um após o outro e somem pontos em vários jogos.</p></div></li>
+        <li class="flex gap-4 rounded-2xl bg-gradient-to-r from-primary/40 to-secondary/30 border border-purple-400/30 p-5"><span class="text-3xl" aria-hidden="true">🏆</span><div><h3 class="font-bold text-lg mb-1">Coroem o grande vencedor</h3><p class="text-sm text-slate-300 leading-relaxed">Quem está na frente no final da noite de jogos?</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how-it-works" class="py-24 bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16">
+      <h2 class="text-4xl font-bold text-slate-900 mb-4">Prontos para jogar em 3 passos</h2>
+      <p class="text-lg text-slate-600 max-w-2xl mx-auto">Criem uma sala, convidem os amigos, digitem o código e comecem a jogar. Sem nenhum cadastro.</p>
+    </div>
+    <div class="grid md:grid-cols-3 gap-12">
+      <div class="text-center space-y-6">
+        <div class="w-20 h-20 mx-auto bg-gradient-to-br from-primary/10 to-primary/5 rounded-2xl flex items-center justify-center text-4xl border border-primary/20 shadow-lg relative">
+          <span class="absolute -top-3 -right-3 w-8 h-8 bg-primary text-white rounded-full flex items-center justify-center text-sm font-bold shadow-lg">1</span>🎨
+        </div>
+        <div><h3 class="text-xl font-bold text-slate-900 mb-2">Escolha nome e avatar</h3><p class="text-slate-600 leading-relaxed">Digite seu nome e crie seu avatar pessoal. Pronto em segundos.</p></div>
+      </div>
+      <div class="text-center space-y-6">
+        <div class="w-20 h-20 mx-auto bg-gradient-to-br from-secondary/10 to-secondary/5 rounded-2xl flex items-center justify-center text-4xl border border-secondary/20 shadow-lg relative">
+          <span class="absolute -top-3 -right-3 w-8 h-8 bg-secondary text-white rounded-full flex items-center justify-center text-sm font-bold shadow-lg">2</span>🎮
+        </div>
+        <div><h3 class="text-xl font-bold text-slate-900 mb-2">Escolham os jogos e criem uma sala</h3><p class="text-slate-600 leading-relaxed">Escolham um jogo ou montem sua seleção no modo Noite de Jogos. Criem uma sala e compartilhem o <strong class="text-secondary">código da sala</strong>.</p></div>
+      </div>
+      <div class="text-center space-y-6">
+        <div class="w-20 h-20 mx-auto bg-gradient-to-br from-accent/10 to-accent/5 rounded-2xl flex items-center justify-center text-4xl border border-accent/20 shadow-lg relative">
+          <span class="absolute -top-3 -right-3 w-8 h-8 bg-accent text-white rounded-full flex items-center justify-center text-sm font-bold shadow-lg">3</span>🚀
+        </div>
+        <div><h3 class="text-xl font-bold text-slate-900 mb-2">Compartilhem o código e joguem</h3><p class="text-slate-600 leading-relaxed">Convidem seus amigos. Eles digitam o código e jogam junto – <strong class="text-accent">cada um no próprio celular</strong>, no sofá ou de lugares diferentes.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GAMES -->
+<section id="games" class="py-16 sm:py-24 bg-slate-50 relative overflow-hidden">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <div class="text-center mb-12">
+      <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 mb-4">Descubram seus próximos jogos favoritos</h2>
+      <p class="text-lg text-slate-600 max-w-2xl mx-auto">15 jogos de festa para blefar, desenhar, adivinhar e estimar – qual vocês vão jogar agora?</p>
+    </div>
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <article class="game-card bg-white rounded-3xl p-6 border border-slate-200 shadow-sm relative overflow-hidden group">
+        <img src="/img/spiele/zeichne.webp" alt="" width="80" height="80" loading="lazy" class="w-20 h-20 object-contain mb-4">
+        <h3 class="text-2xl font-bold text-slate-900 mb-3">Desenhe &amp; Adivinhe</h3>
+        <p class="text-slate-600 text-sm leading-relaxed mb-5">Uma pessoa desenha, os outros adivinham. Quem reconhece a palavra primeiro?</p>
+        <span class="inline-block px-3 py-1 bg-purple-50 text-purple-700 rounded-full text-xs font-semibold">Criatividade</span>
+      </article>
+      <article class="game-card bg-white rounded-3xl p-6 border border-slate-200 shadow-sm relative overflow-hidden group">
+        <img src="/img/spiele/imposter.webp" alt="" width="80" height="80" loading="lazy" class="w-20 h-20 object-contain mb-4">
+        <h3 class="text-2xl font-bold text-slate-900 mb-3">Impostor</h3>
+        <p class="text-slate-600 text-sm leading-relaxed mb-5">Um jogador não conhece a palavra secreta. Quem consegue blefar – e quem é desmascarado?</p>
+        <span class="inline-block px-3 py-1 bg-red-50 text-red-700 rounded-full text-xs font-semibold">Blefe</span>
+      </article>
+      <article class="game-card bg-white rounded-3xl p-6 border border-slate-200 shadow-sm relative overflow-hidden group">
+        <img src="/img/spiele/ehesten.webp" alt="" width="80" height="80" loading="lazy" class="w-20 h-20 object-contain mb-4">
+        <h3 class="text-2xl font-bold text-slate-900 mb-3">Quem é mais provável?</h3>
+        <p class="text-slate-600 text-sm leading-relaxed mb-5">Quem de vocês é mais provável de…? Todos votam em segredo – a revelação mostra quem votou em quem.</p>
+        <span class="inline-block px-3 py-1 bg-indigo-50 text-indigo-700 rounded-full text-xs font-semibold">Votação</span>
+      </article>
+      <article class="game-card bg-white rounded-3xl p-6 border border-slate-200 shadow-sm relative overflow-hidden group">
+        <img src="/img/spiele/luegenquiz.webp" alt="" width="80" height="80" loading="lazy" class="w-20 h-20 object-contain mb-4">
+        <h3 class="text-2xl font-bold text-slate-900 mb-3">Bluff Quiz</h3>
+        <p class="text-slate-600 text-sm leading-relaxed mb-5">Inventem respostas convincentes, enganem seus amigos e encontrem a verdade no meio de tantas mentiras.</p>
+        <span class="inline-block px-3 py-1 bg-blue-50 text-blue-700 rounded-full text-xs font-semibold">Enganar &amp; adivinhar</span>
+      </article>
+      <article class="game-card bg-white rounded-3xl p-6 border border-slate-200 shadow-sm relative overflow-hidden group">
+        <img src="/img/spiele/geheimwort.webp" alt="" width="80" height="80" loading="lazy" class="w-20 h-20 object-contain mb-4">
+        <h3 class="text-2xl font-bold text-slate-900 mb-3">Palavra secreta</h3>
+        <p class="text-slate-600 text-sm leading-relaxed mb-5">Duas equipes, 25 palavras. O chefe de vocês dá uma dica e um número – achem suas palavras antes da outra equipe.</p>
+        <span class="inline-block px-3 py-1 bg-yellow-50 text-yellow-700 rounded-full text-xs font-semibold">Jogo em equipe</span>
+      </article>
+      <article class="game-card bg-white rounded-3xl p-6 border border-slate-200 shadow-sm relative overflow-hidden group">
+        <img src="/img/spiele/wuerdest.webp" alt="" width="80" height="80" loading="lazy" class="w-20 h-20 object-contain mb-4">
+        <h3 class="text-2xl font-bold text-slate-900 mb-3">O que você faria?</h3>
+        <p class="text-slate-600 text-sm leading-relaxed mb-5">A ou B? Você faria isso por um milhão? Respondam – e adivinhem o que outro jogador escolheu.</p>
+        <span class="inline-block px-3 py-1 bg-pink-50 text-pink-700 rounded-full text-xs font-semibold">Decisões</span>
+      </article>
+      <article class="game-card bg-white rounded-3xl p-6 border border-slate-200 shadow-sm relative overflow-hidden group">
+        <img src="/img/spiele/zehn.webp" alt="" width="80" height="80" loading="lazy" class="w-20 h-20 object-contain mb-4">
+        <h3 class="text-2xl font-bold text-slate-900 mb-3">10/10, mas…</h3>
+        <p class="text-slate-600 text-sm leading-relaxed mb-5">Um 10 perfeito – mas com um defeito. Quantos pontos sobram? Todos dão nota em segredo.</p>
+        <span class="inline-block px-3 py-1 bg-rose-50 text-rose-700 rounded-full text-xs font-semibold">Dar notas</span>
+      </article>
+      <article class="game-card bg-white rounded-3xl p-6 border border-slate-200 shadow-sm relative overflow-hidden group">
+        <img src="/img/spiele/gleich.webp" alt="" width="80" height="80" loading="lazy" class="w-20 h-20 object-contain mb-4">
+        <h3 class="text-2xl font-bold text-slate-900 mb-3">Mesma sintonia</h3>
+        <p class="text-slate-600 text-sm leading-relaxed mb-5">Um tema, uma palavra. Quem escreve o mesmo que os outros pontua.</p>
+        <span class="inline-block px-3 py-1 bg-cyan-50 text-cyan-700 rounded-full text-xs font-semibold">Na mesma sintonia</span>
+      </article>
+      <article class="game-card bg-white rounded-3xl p-6 border border-slate-200 shadow-sm relative overflow-hidden group">
+        <img src="/img/spiele/skala.webp" alt="" width="80" height="80" loading="lazy" class="w-20 h-20 object-contain mb-4">
+        <h3 class="text-2xl font-bold text-slate-900 mb-3">Escala</h3>
+        <p class="text-slate-600 text-sm leading-relaxed mb-5">Em uma escala, por exemplo de “frio” a “quente”, há um ponto secreto. Alguém dá uma dica – quem chega mais perto?</p>
+        <span class="inline-block px-3 py-1 bg-sky-50 text-sky-700 rounded-full text-xs font-semibold">Precisão</span>
+      </article>
+      <article class="game-card bg-white rounded-3xl p-6 border border-slate-200 shadow-sm relative overflow-hidden group">
+        <img src="/img/spiele/schaetzfrage.webp" alt="" width="80" height="80" loading="lazy" class="w-20 h-20 object-contain mb-4">
+        <h3 class="text-2xl font-bold text-slate-900 mb-3">Perguntas de Estimativa</h3>
+        <p class="text-slate-600 text-sm leading-relaxed mb-5">Perguntas surpreendentes, chutes ousados: quem chega mais perto do número certo?</p>
+        <span class="inline-block px-3 py-1 bg-amber-50 text-amber-700 rounded-full text-xs font-semibold">Chutes ousados</span>
+      </article>
+      <article class="game-card bg-white rounded-3xl p-6 border border-slate-200 shadow-sm relative overflow-hidden group">
+        <img src="/img/spiele/nenneins.webp" alt="" width="80" height="80" loading="lazy" class="w-20 h-20 object-contain mb-4">
+        <h3 class="text-2xl font-bold text-slate-900 mb-3">Diga um!</h3>
+        <p class="text-slate-600 text-sm leading-relaxed mb-5">Uma categoria, um de cada vez, pelo alfabeto: um animal com A, outro com B… Quem ficar sem ideia está fora.</p>
+        <span class="inline-block px-3 py-1 bg-lime-50 text-lime-700 rounded-full text-xs font-semibold">Raciocínio rápido</span>
+      </article>
+      <article class="game-card bg-white rounded-3xl p-6 border border-slate-200 shadow-sm relative overflow-hidden group">
+        <img src="/img/spiele/werbinich.webp" alt="" width="80" height="80" loading="lazy" class="w-20 h-20 object-contain mb-4">
+        <h3 class="text-2xl font-bold text-slate-900 mb-3">Quem sou eu?</h3>
+        <p class="text-slate-600 text-sm leading-relaxed mb-5">Façam as perguntas certas e descubram qual pessoa famosa vocês são.</p>
+        <span class="inline-block px-3 py-1 bg-teal-50 text-teal-700 rounded-full text-xs font-semibold">Perguntas espertas</span>
+      </article>
+      <article class="game-card bg-white rounded-3xl p-6 border border-slate-200 shadow-sm relative overflow-hidden group">
+        <img src="/img/spiele/buchstaben.webp" alt="" width="80" height="80" loading="lazy" class="w-20 h-20 object-contain mb-4">
+        <h3 class="text-2xl font-bold text-slate-900 mb-3">Letras Embaralhadas</h3>
+        <p class="text-slate-600 text-sm leading-relaxed mb-5">Coloquem as letras na ordem certa. Quem descobre primeiro a palavra escondida?</p>
+        <span class="inline-block px-3 py-1 bg-green-50 text-green-700 rounded-full text-xs font-semibold">Descobrir palavras</span>
+      </article>
+      <article class="game-card bg-white rounded-3xl p-6 border border-slate-200 shadow-sm relative overflow-hidden group">
+        <img src="/img/spiele/countdown.webp" alt="" width="80" height="80" loading="lazy" class="w-20 h-20 object-contain mb-4">
+        <h3 class="text-2xl font-bold text-slate-900 mb-3">Buzzer Knockout</h3>
+        <p class="text-slate-600 text-sm leading-relaxed mb-5">Contem os segundos de cabeça e parem com a maior precisão possível. Como anda a noção de tempo de vocês?</p>
+        <span class="inline-block px-3 py-1 bg-orange-50 text-orange-700 rounded-full text-xs font-semibold">Timing</span>
+      </article>
+      <article class="game-card bg-white rounded-3xl p-6 border border-slate-200 shadow-sm relative overflow-hidden group">
+        <img src="/img/spiele/countdown2.webp" alt="" width="80" height="80" loading="lazy" class="w-20 h-20 object-contain mb-4">
+        <h3 class="text-2xl font-bold text-slate-900 mb-3">Buzzer Knockout 2.0</h3>
+        <p class="text-slate-600 text-sm leading-relaxed mb-5">Um jogador para o cronômetro. Todos os outros estimam quanto tempo passou.</p>
+        <span class="inline-block px-3 py-1 bg-fuchsia-50 text-fuchsia-700 rounded-full text-xs font-semibold">Noção de tempo</span>
+      </article>
+    </div>
+    <p class="text-center text-sm text-primary font-semibold mt-8">Novos jogos e conteúdos chegam com frequência</p>
+    <div class="mt-14 mb-6">
+      <p class="text-primary font-bold text-sm uppercase tracking-widest mb-2">Que tal um duelo tático?</p>
+      <h2 class="text-3xl font-bold text-slate-900 mb-3">Joguem pela vitória no torneio</h2>
+      <p class="text-slate-600">Enfrentem-se na chave do torneio – quem vai levar a melhor?</p>
+    </div>
+    <div class="grid md:grid-cols-2 gap-6">
+      <article class="game-card bg-white rounded-3xl p-6 border border-slate-200 shadow-sm relative overflow-hidden group">
+        <img src="/img/spiele/chess.webp" alt="" width="80" height="80" loading="lazy" class="w-20 h-20 object-contain mb-4">
+        <h3 class="text-2xl font-bold text-slate-900 mb-3">Torneios de xadrez</h3>
+        <p class="text-slate-600 text-sm leading-relaxed mb-5">Planejem suas jogadas, desafiem seus amigos e joguem pela vitória na chave do torneio.</p>
+        <span class="inline-block px-3 py-1 bg-purple-50 text-purple-700 rounded-full text-xs font-semibold">Estratégia</span>
+      </article>
+      <article class="game-card bg-white rounded-3xl p-6 border border-slate-200 shadow-sm relative overflow-hidden group">
+        <img src="/img/spiele/backgammon.webp" alt="" width="80" height="80" loading="lazy" class="w-20 h-20 object-contain mb-4">
+        <h3 class="text-2xl font-bold text-slate-900 mb-3">Torneios de gamão</h3>
+        <p class="text-slate-600 text-sm leading-relaxed mb-5">A sorte nos dados encontra a tática. Enfrentem-se na chave do torneio e conquistem a vitória.</p>
+        <span class="inline-block px-3 py-1 bg-amber-50 text-amber-700 rounded-full text-xs font-semibold">Sorte &amp; tática</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features" class="py-24 bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid lg:grid-cols-2 gap-16 items-center">
+      <div class="space-y-8">
+        <h2 class="text-4xl font-bold text-slate-900 leading-tight">Por que <span class="gradient-text">FriendsLoop</span>?</h2>
+        <div class="space-y-6">
+          <div class="flex gap-4 group">
+            <div class="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0 group-hover:bg-primary group-hover:text-white transition-colors text-primary"><i data-lucide="zap" class="w-6 h-6"></i></div>
+            <div><h3 class="text-xl font-bold text-slate-900 mb-1">Juntos – online ou local</h3><p class="text-slate-600">Online, cada um joga no próprio celular. Dependendo do jogo, vocês também podem jogar localmente em um só celular.</p></div>
+          </div>
+          <div class="flex gap-4 group">
+            <div class="w-12 h-12 rounded-xl bg-secondary/10 flex items-center justify-center flex-shrink-0 group-hover:bg-secondary group-hover:text-white transition-colors text-secondary"><i data-lucide="user-x" class="w-6 h-6"></i></div>
+            <div><h3 class="text-xl font-bold text-slate-900 mb-1">Sem conta</h3><p class="text-slate-600">É só digitar um nome e começar a jogar. Sem e-mail, sem senha, sem estresse.</p></div>
+          </div>
+          <div class="flex gap-4 group">
+            <div class="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center flex-shrink-0 group-hover:bg-accent group-hover:text-white transition-colors text-accent"><i data-lucide="hash" class="w-6 h-6"></i></div>
+            <div><h3 class="text-xl font-bold text-slate-900 mb-1">Um código de sala conecta vocês</h3><p class="text-slate-600">Juntos no sofá ou de lugares diferentes: criem uma sala, convidem os amigos, digitem o código.</p></div>
+          </div>
+          <div class="flex gap-4 group">
+            <div class="w-12 h-12 rounded-xl bg-green-100 flex items-center justify-center flex-shrink-0 group-hover:bg-green-500 group-hover:text-white transition-colors text-green-600"><i data-lucide="gift" class="w-6 h-6"></i></div>
+            <div><h3 class="text-xl font-bold text-slate-900 mb-1">Grátis para jogar</h3><p class="text-slate-600">Com o FriendsLoop+ em assinatura semanal ou anual, você tem todas as perguntas e palavras, suas próprias perguntas, a Noite picante e nenhum anúncio para você. Uma assinatura basta: o conteúdo Plus vale para todos na sua sala.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="relative">
+        <div class="absolute inset-0 bg-gradient-to-r from-primary to-secondary rounded-3xl transform rotate-3 opacity-20"></div>
+        <div class="relative bg-slate-900 rounded-3xl p-5 sm:p-8 text-white shadow-2xl">
+          <div class="space-y-6">
+            <div class="flex flex-wrap gap-4 items-center justify-between border-b border-slate-700 pb-4">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center">🎮</div>
+                <div><div class="font-bold">Sala de jogo #8X2F9</div><div class="text-sm text-slate-400">4 jogadores online</div></div>
+              </div>
+              <div class="flex -space-x-2">
+                <div class="w-8 h-8 rounded-full bg-red-500 border-2 border-slate-900 flex items-center justify-center text-xs">😎</div>
+                <div class="w-8 h-8 rounded-full bg-blue-500 border-2 border-slate-900 flex items-center justify-center text-xs">🦊</div>
+                <div class="w-8 h-8 rounded-full bg-green-500 border-2 border-slate-900 flex items-center justify-center text-xs">🐼</div>
+                <div class="w-8 h-8 rounded-full bg-slate-600 border-2 border-slate-900 flex items-center justify-center text-xs text-white">+1</div>
+              </div>
+            </div>
+            <div class="space-y-3">
+              <div class="bg-slate-800 rounded-xl p-4 flex items-center gap-3 animate-pulse">
+                <div class="w-2 h-2 bg-green-500 rounded-full"></div><span class="text-sm">Max entrou</span>
+              </div>
+              <div class="bg-slate-800 rounded-xl p-4 flex items-center gap-3">
+                <div class="w-2 h-2 bg-green-500 rounded-full"></div><span class="text-sm">Lisa entrou</span>
+              </div>
+              <div class="bg-slate-800 rounded-xl p-4 flex items-center gap-3">
+                <div class="w-2 h-2 bg-yellow-500 rounded-full animate-pulse"></div><span class="text-sm">Aguardando o início do jogo...</span>
+              </div>
+            </div>
+            <a href="#download" class="block text-center w-full py-4 bg-gradient-to-r from-primary to-secondary rounded-xl font-bold text-lg hover:opacity-90 transition-opacity shadow-lg shadow-primary/25">Baixar o app</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="download" class="py-24 bg-slate-900 relative overflow-hidden">
+  <div class="absolute inset-0 bg-gradient-to-r from-primary/20 to-secondary/20"></div>
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+    <h2 class="text-4xl md:text-5xl font-bold text-white mb-6">Sua próxima noite de jogos começa com um código.</h2>
+    <p class="text-xl text-slate-300 mb-10 max-w-2xl mx-auto">Chame seus amigos. Baixem o FriendsLoop e descubram o próximo jogo favorito de vocês – sem conta.</p>
+    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+      <a href="https://play.google.com/store/apps/details?id=com.farukturkaslan.friendsandplay" aria-label="Baixar o FriendsLoop no Google Play" class="flex items-center justify-center gap-3 px-8 py-4 bg-white text-slate-900 rounded-2xl font-bold text-lg hover:bg-slate-100 transition-all hover:scale-105 active:scale-95 shadow-xl group">
+        <svg viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6"><path d="M3.18 23.76c.33.19.7.24 1.07.14L15.34 12 4.25.1C3.88 0 3.51.05 3.18.24 2.5.64 2.5 1.55 2.5 1.55v20.9s0 .91.68 1.31zM16.5 13.17l2.8-2.8-12-6.9-2.58 2.58L16.5 13.17zM19.3 11l2.32 1.33c.66.38.66 1.33 0 1.71L19.3 15.37l-3.08-2.2L19.3 11zM4.72 20.53l11.77-6.74-2.74-1.97L4.72 20.53z"/></svg>
+        <div class="text-left"><div class="text-xs font-normal opacity-60">Disponível no</div><div>Play Store</div></div>
+      </a>
+      <a href="https://apps.apple.com/app/id6761231896" aria-label="Baixar o FriendsLoop na App Store" class="flex items-center justify-center gap-3 px-8 py-4 bg-slate-800 text-white rounded-2xl font-bold text-lg hover:bg-slate-700 transition-all hover:scale-105 active:scale-95 shadow-xl border border-slate-700 group">
+        <svg viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+        <div class="text-left"><div class="text-xs font-normal opacity-60">Baixar na</div><div>App Store</div></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-slate-950 text-slate-400 py-12 border-t border-slate-900">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col md:flex-row justify-between gap-10 mb-10">
+      <div class="max-w-sm">
+        <div class="flex items-center gap-3 mb-4">
+          <img src="/icon.png" alt="FriendsLoop" class="w-9 h-9 rounded-xl object-cover">
+          <span class="font-bold text-xl text-white">FriendsLoop</span>
+        </div>
+        <p class="text-sm leading-relaxed">Jogos de festa, duelos e torneios para a sua noite de jogos. Um código de sala, seus jogos favoritos e muitos momentos juntos.</p>
+      </div>
+
+      <div>
+        <h4 class="text-white font-semibold mb-4">Informações legais</h4>
+        <ul class="space-y-2 text-sm">
+          <li><a href="/pt/privacy.html" class="hover:text-white transition-colors cursor-pointer">Privacidade</a></li>
+          <li>
+            <button onclick="document.getElementById('impressum-toggle').classList.toggle('hidden')" class="hover:text-white transition-colors text-left">Aviso legal</button>
+            <div id="impressum-toggle" class="hidden mt-3 text-xs leading-7 text-slate-500">
+              Faruk Türkaslan<br>
+              c/o Postflex #8786<br>
+              Emsdettener Str. 10<br>
+              48268 Greven, Alemanha<br>
+              <a href="mailto:development.faruk@gmail.com" class="text-purple-400 hover:text-purple-300 transition-colors">development.faruk@gmail.com</a>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="border-t border-slate-900 pt-8 text-sm text-center text-slate-600">
+      © 2026 FriendsLoop. Todos os direitos reservados. — Made with ❤️
+      <div class="mt-4 flex flex-wrap justify-center gap-x-4 gap-y-2">
+        <a href="/" hreflang="de" lang="de" data-sprache="de" class="text-slate-400 hover:text-white transition-colors">Deutsch</a>
+        <a href="/en/" hreflang="en" lang="en" data-sprache="en" class="text-slate-400 hover:text-white transition-colors">English</a>
+        <a href="/es/" hreflang="es" lang="es" data-sprache="es" class="text-slate-400 hover:text-white transition-colors">Español</a>
+        <a href="/fr/" hreflang="fr" lang="fr" data-sprache="fr" class="text-slate-400 hover:text-white transition-colors">Français</a>
+        <a href="/it/" hreflang="it" lang="it" data-sprache="it" class="text-slate-400 hover:text-white transition-colors">Italiano</a>
+        <span class="text-slate-300 font-semibold">Português</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  if (window.lucide) lucide.createIcons();
+  document.querySelectorAll('[data-sprache]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      try { localStorage.setItem('fl_sprache', a.getAttribute('data-sprache')); } catch (e) {}
+    });
+  });
+
+  // Navbar scroll glass effect
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 50) navbar.classList.add('glass','shadow-sm');
+    else navbar.classList.remove('glass','shadow-sm');
+  });
+
+</script>
+</body>
+</html>
