@@ -23,6 +23,8 @@
     try { wahl = localStorage.getItem('fl_sprache'); } catch (e) {}
     var l = (wahl || navigator.language || 'de').slice(0, 2).toLowerCase();
     if (l === 'de') return;
+    // Katalanisch, Galicisch, Baskisch → Spanisch (2026-12-23).
+    if (['ca', 'gl', 'eu'].indexOf(l) >= 0) l = 'es';
     if (['en', 'es', 'fr', 'it', 'pt'].indexOf(l) < 0) l = 'en';
     location.replace('/' + l + '/' + location.search + location.hash);
   })();
